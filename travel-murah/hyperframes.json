@@ -15,5 +15,6 @@
       "type": "hyperframes:block",
       "target": "compositions/editorial-flash-overlay.html"
     }
-  ]
+  ],
+  "authoringSkill": "hyperframes"
 }
