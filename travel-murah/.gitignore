@@ -1,0 +1,7 @@
+# Large media stays out of git (source clips live in the Google Drive folder)
+assets/clips/
+assets/audio/*.wav
+snapshots/
+renders/
+.hyperframes/
+node_modules/

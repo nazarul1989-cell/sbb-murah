@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #fff; }
+
+    #ou-card { position: absolute; top: 560px; left: 120px; right: 300px; padding: 48px 34px 52px; border-radius: 48px; text-align: center;
+      background: rgba(8,12,22,.66); border: 1.5px solid rgba(255,255,255,.2); box-shadow: 0 40px 100px rgba(0,0,0,.45); }
+    #ou-kicker { font: 700 34px/1.2 'Inter', sans-serif; letter-spacing: .02em; opacity: .9; }
+    #ou-btns { display: flex; justify-content: center; gap: 26px; margin: 34px 0 40px; }
+    #ou-btns span { display: inline-block; padding: 22px 34px; border-radius: 999px; font: 900 42px/1 'Montserrat', sans-serif; letter-spacing: .02em; }
+    #ou-follow { background: #E5352B; }
+    #ou-like { background: #fff; color: #0b1220; }
+    #ou-brand { font: 900 54px/1.04 'Montserrat', sans-serif; letter-spacing: -0.02em; color: #FFC940; }
+    #ou-brand2 { margin-top: 10px; font: 700 34px/1 'Inter', sans-serif; letter-spacing: .32em; }
+    #ou-brand .ch { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <div id="ou-card">
+      <div id="ou-kicker">Nak lagi tips travel Eropah?</div>
+      <div id="ou-btns"><span id="ou-follow">FOLLOW</span><span id="ou-like">LIKE</span></div>
+      <div id="ou-brand"><span class="ch">K</span><span class="ch">e</span><span class="ch">m</span><span class="ch">b</span><span class="ch">a</span><span class="ch">r</span><span class="ch">a</span><span class="ch">&nbsp;</span><span class="ch">E</span><span class="ch">r</span><span class="ch">o</span><span class="ch">p</span><span class="ch">a</span></div>
+      <div id="ou-brand2">TRAVEL &amp; TOURS</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#ou-card", { opacity: 0, y: 90, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 4.8);
+    tl.fromTo("#ou-kicker", { opacity: 0 }, { opacity: 0.9, duration: 0.3 }, 5);
+    tl.fromTo("#ou-follow", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 5.4);
+    tl.fromTo("#ou-like", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 6.38);
+    tl.fromTo("#ou-brand .ch", { opacity: 0.25, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.05, ease: "power2.out" }, 6.66);
+    tl.fromTo("#ou-brand2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 7.16);
+
+    tl.to({}, { duration: 11.52 }, 0);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

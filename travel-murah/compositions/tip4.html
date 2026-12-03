@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #fff; }
+
+    #tip4-card { position: absolute; top: 318px; left: 120px; right: 192px; text-shadow: 0 6px 28px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35); }
+    #tip4-num { display: flex; align-items: baseline; gap: 18px; }
+    #tip4-num b { font: 400 150px/0.9 'League Gothic', sans-serif; color: #FFC940; }
+    #tip4-num i { font: 700 30px/1 'Inter', sans-serif; font-style: normal; letter-spacing: .28em; opacity: .9; }
+    #tip4-title { margin-top: 10px; font: 400 128px/0.92 'League Gothic', sans-serif; letter-spacing: 0.005em; }
+    #tip4-title span { display: inline-block; margin-right: 0.22em; }
+    #tip4-rule { margin-top: 26px; width: 140px; height: 8px; border-radius: 4px; background: #E5352B; transform-origin: 0 50%; }
+    #tip4-chip { position: absolute; top: 318px; left: 120px; display: flex; align-items: center; gap: 16px;
+      padding: 14px 28px 14px 16px; border-radius: 999px; background: rgba(8,12,22,.55); border: 1.5px solid rgba(255,255,255,.22); }
+    #tip4-chip b { display: inline-grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #FFC940;
+      color: #111; font: 900 28px/1 'Montserrat', sans-serif; }
+    #tip4-chip span { font: 800 34px/1 'Montserrat', sans-serif; letter-spacing: -0.01em; }
+
+    #tip4-stat { position: absolute; top: 720px; left: 120px; right: 300px; text-align: center; text-shadow: 0 6px 28px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35); }
+    #tip4-stat b { display: block; font: 400 280px/0.88 'League Gothic', sans-serif; color: #FF5A4E; }
+    #tip4-stat span { display: inline-block; margin-top: 18px; padding: 14px 30px; border-radius: 999px;
+      background: rgba(8,12,22,.6); font: 800 40px/1.1 'Montserrat', sans-serif; letter-spacing: .02em; }
+  </style>
+  <div id="root" data-composition-id="tip4" data-width="1080" data-height="1920">
+    <div id="tip4-card">
+      <div id="tip4-num"><b>04</b><i>TIP</i></div>
+      <div id="tip4-title"><span class="w">ELAK</span><span class="w">BELI</span><span class="w">LAST</span><span class="w">MINUTE</span></div>
+      <div id="tip4-rule"></div>
+    </div>
+    <div id="tip4-chip"><b>04</b><span>Elak last minute</span></div>
+    <div id="tip4-stat"><b>10–20%</b><span>beza harga last minute</span></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#tip4-num", { opacity: 0, x: -40, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.12);
+    tl.fromTo("#tip4-title .w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", stagger: 0.08 }, 0.3);
+    tl.fromTo("#tip4-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 0.55);
+    tl.to("#tip4-card", { opacity: 0, y: -24, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, 3.3);
+    tl.fromTo("#tip4-chip", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 3.48);
+    tl.to("#tip4-chip", { opacity: 0, duration: 0.15, ease: "power2.in" }, 12.88);
+
+    tl.fromTo("#tip4-stat b", { opacity: 0, scale: 0.55, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.5)" }, 8.46);
+    tl.fromTo("#tip4-stat span", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 8.71);
+    tl.to("#tip4-stat", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 12.78);
+    tl.to({}, { duration: 13.08 }, 0);
+    window.__timelines["tip4"] = tl;
+  </script>
+</template>

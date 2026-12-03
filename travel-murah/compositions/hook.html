@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #fff; }
+
+    #hk-pill { position: absolute; top: 318px; left: 120px; right: 192px; text-align: center; }
+    #hk-pill span { display: inline-block; padding: 14px 30px; border-radius: 999px; background: rgba(255,255,255,.14);
+      border: 1.5px solid rgba(255,255,255,.35); font: 700 30px/1 'Inter', sans-serif; letter-spacing: .22em; text-shadow: 0 6px 28px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35); }
+    #hk-title { position: absolute; top: 420px; left: 120px; right: 192px; text-align: center;
+      font: 400 150px/0.92 'League Gothic', sans-serif; letter-spacing: 0.005em; text-transform: uppercase; text-shadow: 0 6px 28px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35); }
+    #hk-l1, #hk-l2 { display: block; }
+    #hk-l2 { color: #FFC940; position: relative; font-size: 196px; }
+    #hk-l2 .txt { position: relative; display: inline-block; }
+    #hk-strike { position: absolute; left: -10px; right: -10px; top: 50%; height: 16px; margin-top: -4px; border-radius: 8px;
+      background: #E5352B; transform-origin: 0% 50%; box-shadow: 0 4px 18px rgba(229,53,43,.55); }
+    #hk-badge { position: absolute; top: 740px; left: 120px; right: 300px; text-align: center; }
+    #hk-badge span { display: inline-block; padding: 20px 36px; border-radius: 18px; background: #E5352B;
+      font: 900 56px/1 'Montserrat', sans-serif; letter-spacing: -0.01em; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-pill"><span>SWITZERLAND · TRAIN</span></div>
+    <div id="hk-title">
+      <span id="hk-l1">Jangan bayar</span>
+      <span id="hk-l2"><span class="txt">harga penuh<span id="hk-strike"></span></span></span>
+    </div>
+    <div id="hk-badge"><span>5 RAHSIA JIMAT</span></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#hk-title", { scale: 1.07 }, { scale: 1, duration: 0.9, ease: "expo.out" }, 0);
+    tl.fromTo("#hk-pill", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.01 }, 0);
+    tl.fromTo("#hk-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power3.in" }, 1.74);
+    tl.fromTo("#hk-l2", { x: 0 }, { x: -10, duration: 0.05, ease: "power2.out" }, 1.96);
+    tl.to("#hk-l2", { x: 0, duration: 0.35, ease: "elastic.out(1, 0.5)" }, 2.01);
+    tl.fromTo("#hk-badge span", { opacity: 0, scale: 0.6, rotation: -4 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(1.6)" }, 3.4);
+    tl.to(["#hk-title", "#hk-pill", "#hk-badge"], { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in" }, 4.7);
+
+    tl.to({}, { duration: 4.92 }, 0);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
