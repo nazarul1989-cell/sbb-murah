@@ -347,12 +347,15 @@ def build_outro():
     #ou-like {{ background: #fff; color: #0b1220; }}
     #ou-brand {{ font: 900 54px/1.04 {FONT_HEAD}; letter-spacing: -0.02em; color: {GOLD}; }}
     #ou-brand2 {{ margin-top: 10px; font: 700 34px/1 {FONT_BODY}; letter-spacing: .32em; }}
-    #ou-brand .ch {{ display: inline-block; }}"""
-    brand = "Kembara Eropa"
+    #ou-brand .ch {{ display: inline-block; }}
+    #ou-tt {{ display: inline-block; margin-bottom: 14px; padding: 8px 18px; border-radius: 999px; font: 800 26px/1 {FONT_BODY}; letter-spacing: .18em;
+      background: #000; color: #fff; box-shadow: -3px 0 0 #25F4EE, 3px 0 0 #FE2C55; }}"""
+    brand = "Kembara Eropah"
     chars = "".join(f'<span class="ch">{"&nbsp;" if c == " " else html.escape(c)}</span>' for c in brand)
     body = f"""    <div id="ou-card">
       <div id="ou-kicker">Nak lagi tips travel Eropah?</div>
       <div id="ou-btns"><span id="ou-follow">FOLLOW</span><span id="ou-like">LIKE</span></div>
+      <div id="ou-tt">TIKTOK</div>
       <div id="ou-brand">{chars}</div>
       <div id="ou-brand2">TRAVEL &amp; TOURS</div>
     </div>"""
@@ -361,6 +364,7 @@ def build_outro():
     tl.fromTo("#ou-kicker", {{ opacity: 0 }}, {{ opacity: 0.9, duration: 0.3 }}, {f(t_follow - 0.4)});
     tl.fromTo("#ou-follow", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {f(t_follow)});
     tl.fromTo("#ou-like", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {f(t_like)});
+    tl.fromTo("#ou-tt", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }}, {f(t_brand - 0.3)});
     tl.fromTo("#ou-brand .ch", {{ opacity: 0.25, filter: "blur(6px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.05, ease: "power2.out" }}, {f(t_brand)});
     tl.fromTo("#ou-brand2", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }}, {f(t_brand + 0.5)});
 """
@@ -369,7 +373,7 @@ def build_outro():
 
 # ================================================================ captions
 FIX = {"7-day": "Saver Day", "lamawet": "laman web", "half-fair": "Half Fare", "10%-20%": "10–20%",
-       "kembar": "Kembara", "tren": "train", "sekejapkan,": "Sekejap,"}
+       "kembar": "Kembara", "eropa": "Eropah", "tren": "train", "sekejapkan,": "Sekejap,"}
 KEY = {"saver", "day", "supersaver", "half", "fare", "50%", "10–20%", "sbb", "mobile", "murah", "last", "minute", "card", "ticket"}
 
 
